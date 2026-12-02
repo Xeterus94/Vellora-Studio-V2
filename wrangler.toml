@@ -1,0 +1,30 @@
+name = "vllora-studio"
+compatibility_date = "2026-09-29"
+pages_build_output_dir = "dist"
+
+# Deploy once with: wrangler pages deploy dist --project-name vllora-studio
+# Then replace the placeholder database_id / KV ids below with the real ones
+# printed by:
+#   wrangler d1 create vllora-studio
+#   wrangler r2 bucket create vllora-invoices
+#   wrangler kv namespace create SESSIONS
+# The placeholders are enough for `wrangler pages dev` (local Miniflare).
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vllora-studio"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "vllora-invoices"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "00000000000000000000000000000000"
+
+[vars]
+VLLORA_AGENCY_NAME = "Vllora Studio"
+VLLORA_OBLIO_SERIES = "VLL"
+VLLORA_OBLIO_BASE_URL = "https://api.oblio.eu"
+VLLORA_VAT_RATE = "21"
